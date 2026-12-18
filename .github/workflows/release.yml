@@ -15,16 +15,16 @@ jobs:
   images:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Bridge image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: bridge
           push: true
@@ -33,7 +33,7 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/open-discord-bridge:${{ github.ref_name }}
 
       - name: Sidecar image (Factorio + bridge)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: deploy/Dockerfile.sidecar
@@ -50,11 +50,11 @@ jobs:
       DISCORD_ANNOUNCEMENTS_WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK }}
       FACTORIO_API_KEY: ${{ secrets.FACTORIO_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # need history for the changelog/git-log fallback
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: bridge/go.mod
 
@@ -171,7 +171,7 @@ jobs:
 
       - name: Create GitHub Release
         id: release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/*
